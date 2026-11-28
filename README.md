@@ -41,7 +41,7 @@ A technology company with 10 departments and nearly 12,000 current and former em
 * **Attrition is costing the company its best talent.** 16.6% of employees left, and half of them (988) were high performers. High performers leave at 22.0%, 1.3 times the company rate.
 * **Workload, satisfaction and tenure drive attrition, irrespective of department.** Number of projects (V = 0.56), satisfaction (0.37) and tenure (0.33) are the key drivers, and attrition is similar across departments (V = 0.04), so retention efforts need to be company-wide.
 
-![Attrition rate by factor](images/attrition_by_factor.png)
+![Attrition rate by factor](attrition_by_factor.png)
 
 * **Attrition is concentrated, so it can be targeted.** Three segments account for 88.5% of leavers, while everyone else leaves at just 2.3%.
 
@@ -78,7 +78,7 @@ Priorities 1 and 2 protect all 287 at-risk high performers. Moving projects from
 
 ```
 HR-Workforce-Attrition-Analysis/
-│── images/attrition_by_factor.png
+│── attrition_by_factor.png
 │── create_raw_employee_table.sql
 │── employee_attrition_analysis.ipynb
 │── requirements.txt
