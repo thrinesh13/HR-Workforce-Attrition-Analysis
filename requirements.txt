@@ -1,0 +1,11 @@
+# database connection
+SQLAlchemy>=2.0
+psycopg2-binary>=2.9
+jupysql>=0.10
+
+# analysis
+pandas>=2.1
+scipy>=1.11
+
+# visuals
+matplotlib>=3.8
