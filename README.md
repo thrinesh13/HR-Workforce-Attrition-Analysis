@@ -6,7 +6,7 @@ A diagnostic HR analytics project that turns workforce data into actionable insi
 
 ## 📌 Project Overview
 
-A technology company with 10 departments and nearly 12,000 current and former employees is facing high attrition, including the loss of its strongest performers. This project analyzes its HR records to answer:
+A technology company with 10 departments and nearly 12,000 current and former employees is facing high attrition, including the loss of its strongest performers. Each departure costs the company experience, knowledge and productivity, and the loss is greatest when top performers leave. This project analyzes its HR records to answer:
 
 1. What is the attrition rate, and how many high performers are leaving?
 2. Which factors are most strongly associated with attrition?
@@ -28,11 +28,11 @@ A technology company with 10 departments and nearly 12,000 current and former em
 
 ## 🔄 Workflow
 
-1. **Data loading:** loaded the raw CSV into PostgreSQL.
+1. **Data loading:** loaded the raw data into PostgreSQL, keeping raw and cleaned data in separate schemas so every result traces back to the source.
 2. **Data profiling & cleaning (Python):** removed 3,007 duplicate records (20% of the file), leaving 11,987 employees, and standardized labels. Keeping the duplicates would have overstated attrition (23.8% vs 16.6%).
-3. **Attrition driver analysis (SQL):** calculated attrition rates across 9 factors with CTEs, window functions and filtered aggregates.
-4. **Statistical analysis & hypothesis testing:** used chi-square tests to check significance and Cramér's V to rank factors by strength.
-5. **Segmentation & churn risk assessment:** built rule-based leaver segments in SQL and applied them to current employees.
+3. **KPIs & attrition driver analysis (SQL):** defined high performers (evaluation of 0.80 or higher) and regretted attrition (high performers who left), then compared attrition rates across 9 factors using CTEs, window functions and filtered aggregates.
+4. **Statistical analysis & hypothesis testing:** used chi-square tests to check significance and Cramér's V to rank factors by strength, since with nearly 12,000 records almost every factor tests significant.
+5. **Segmentation & churn risk assessment:** grouped leavers by satisfaction and evaluation, refined the groups with the key drivers into SQL segment rules, and applied them to current employees to flag churn risk.
 
 ---
 
@@ -42,6 +42,8 @@ A technology company with 10 departments and nearly 12,000 current and former em
 * **Workload, satisfaction and tenure drive attrition, irrespective of department.** Number of projects (V = 0.56), satisfaction (0.37) and tenure (0.33) are the key drivers, and attrition is similar across departments (V = 0.04), so retention efforts need to be company-wide.
 
 ![Attrition rate by factor](attrition_by_factor.png)
+
+*Projects and monthly hours show a U-shape: employees with too little or too much work leave the most, while those on 3 to 4 projects rarely leave.*
 
 * **Attrition is concentrated, so it can be targeted.** Three segments account for 88.5% of leavers, while everyone else leaves at just 2.3%.
 
@@ -70,7 +72,7 @@ Priorities 1 and 2 protect all 287 at-risk high performers. Moving projects from
 ## ⚠️ Limitations
 
 * No dates or exit reasons, so trends and voluntary vs involuntary exits can't be analyzed.
-* Results show associations, not causes, and the segment rules should be validated on new leavers.
+* Associations, not causes: without a timeline, exit reasons or a controlled test, the analysis shows which factors are linked to attrition but cannot prove they cause it.
 
 ---
 
